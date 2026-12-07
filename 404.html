@@ -11,15 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
 :root{
-  --bg:#F4F6FA;
-  --bg2:#FFFFFF;
-  --ink:#141A2E;
-  --ink-mid:#4B5368;
-  --ink-dim:#8991A6;
-  --blue:#2451E8;
-  --blue-lt:#5B7CF2;
-  --line:rgba(20,26,46,.09);
-  --line-hi:rgba(36,81,232,.28);
+  --bg:#05070D;
+  --panel:rgba(14,20,36,.6);
+  --ink:#E8F3FF;
+  --ink-mid:#8FA3C4;
+  --ink-dim:#4C5E7D;
+  --blue:#00E5FF;
+  --blue-lt:#7CF4FF;
+  --line:rgba(0,229,255,.16);
+  --line-hi:rgba(0,229,255,.6);
   --font:'Space Grotesk',sans-serif;
   --mono:'JetBrains Mono',monospace;
 }
@@ -29,24 +29,31 @@ body{
   min-height:100vh;display:flex;align-items:center;justify-content:center;
   padding:24px;line-height:1.6;-webkit-font-smoothing:antialiased;
   background-image:
-    linear-gradient(rgba(20,26,46,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(20,26,46,.025) 1px,transparent 1px);
+    linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px);
   background-size:48px 48px;
+  position:relative;overflow:hidden;
 }
-.wrap{max-width:480px;width:100%}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(760px 520px at 15% 10%,rgba(0,229,255,.16),transparent 60%),
+    radial-gradient(640px 480px at 90% 90%,rgba(0,122,255,.14),transparent 60%);
+}
+.wrap{max-width:480px;width:100%;position:relative;z-index:1}
 .prompt{font-family:var(--mono);font-size:.72rem;color:var(--ink-dim);margin-bottom:22px;display:flex;align-items:center;gap:8px}
-.prompt::before{content:'▸';color:var(--blue)}
-.term{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(20,26,46,.04)}
+.prompt::before{content:'▸';color:var(--blue);text-shadow:0 0 8px rgba(0,229,255,.8)}
+.term{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,229,255,.1),0 20px 50px -20px rgba(0,229,255,.3)}
 .term-bar{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);padding:10px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 .term-body{padding:26px 24px}
-h1{font-size:2.2rem;font-weight:700;letter-spacing:-.02em;color:var(--blue);margin-bottom:10px}
+h1{font-size:2.2rem;font-weight:700;letter-spacing:-.02em;color:var(--blue);margin-bottom:10px;text-shadow:0 0 24px rgba(0,229,255,.5)}
 p{font-size:.92rem;color:var(--ink-mid);margin-bottom:22px}
 a.btn{
   display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:8px;
-  background:var(--blue);color:#fff;font-family:var(--mono);font-size:.7rem;
-  letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s;
+  background:var(--blue);color:#001015;font-family:var(--mono);font-size:.7rem;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:all .2s;
+  box-shadow:0 0 0 1px rgba(0,229,255,.5),0 0 22px rgba(0,229,255,.35);
 }
-a.btn:hover{background:var(--blue-lt)}
+a.btn:hover{background:var(--blue-lt);box-shadow:0 0 0 1px rgba(0,229,255,.7),0 0 32px rgba(0,229,255,.55)}
 </style>
 </head>
 <body>

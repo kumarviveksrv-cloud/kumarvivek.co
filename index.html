@@ -119,6 +119,14 @@ nav{
 .hero-sub{font-size:1.05rem;color:var(--ink-mid);line-height:1.75;max-width:600px;margin-bottom:40px}
 .hero-sub b{color:var(--ink);font-weight:600}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* STATS STRIP */
+.stats-strip{display:flex;gap:0;margin-top:40px;flex-wrap:wrap}
+.stat{padding:0 28px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border-left:none}
+.stat-num{font-family:var(--font);font-size:1.7rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1}
+.stat-num span{color:var(--blue)}
+.stat-label{font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-top:6px}
 .btn-primary{
   display:inline-flex;align-items:center;gap:8px;
   padding:12px 22px;border-radius:8px;
@@ -167,12 +175,16 @@ section{max-width:880px;margin:0 auto;padding:76px 48px}
 .phase-years{font-family:var(--mono);font-size:.68rem;color:var(--ink-dim)}
 .role{
   border:1px solid var(--line);background:var(--bg2);border-radius:10px;
-  margin-bottom:8px;overflow:hidden;
+  margin-bottom:8px;overflow:hidden;transition:box-shadow .2s ease,border-color .2s ease;
+  box-shadow:0 1px 2px rgba(20,26,46,.03);
 }
+.role:hover{border-color:var(--line-hi);box-shadow:0 8px 18px -10px rgba(20,26,46,.14)}
 .role summary{
   list-style:none;cursor:pointer;padding:14px 18px;
   display:flex;justify-content:space-between;align-items:center;gap:12px;
+  transition:background .15s ease;
 }
+.role summary:hover{background:rgba(36,81,232,.04)}
 .role summary::-webkit-details-marker{display:none}
 .role-title{font-size:.88rem;font-weight:600;color:var(--ink)}
 .role-org{font-size:.8rem;color:var(--ink-dim);font-weight:400}
@@ -184,9 +196,14 @@ section{max-width:880px;margin:0 auto;padding:76px 48px}
 .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
 .work-card{
   background:var(--bg2);border:1px solid var(--line);border-radius:12px;
-  padding:26px 28px;text-decoration:none;transition:all .2s;position:relative;
+  padding:26px 28px;text-decoration:none;transition:all .25s ease;position:relative;
+  box-shadow:0 1px 2px rgba(20,26,46,.04);
 }
-.work-card:hover{border-color:var(--line-hi);transform:translateY(-2px)}
+.work-card:hover{border-color:var(--line-hi);transform:translateY(-4px);box-shadow:0 16px 28px -12px rgba(20,26,46,.18)}
+.work-grid.reveal-group .work-card:nth-child(1){transition-delay:0s}
+.work-grid.reveal-group .work-card:nth-child(2){transition-delay:.08s}
+.work-grid.reveal-group .work-card:nth-child(3){transition-delay:.16s}
+.work-grid.reveal-group .work-card:nth-child(4){transition-delay:.24s}
 .work-card.soon{opacity:.6;cursor:default}
 .work-eyebrow{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
 .work-name{font-size:1.02rem;font-weight:600;color:var(--ink);margin-bottom:8px}
@@ -198,9 +215,9 @@ section{max-width:880px;margin:0 auto;padding:76px 48px}
 .about-body p{margin-bottom:16px}
 .about-body b{color:var(--ink);font-weight:600}
 .about-side{display:flex;flex-direction:column;gap:20px}
-.about-photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);aspect-ratio:1/1}
+.about-photo{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);aspect-ratio:1/1;box-shadow:0 1px 2px rgba(20,26,46,.04)}
 .about-photo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.15)}
-.facts{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.facts{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg2);box-shadow:0 1px 2px rgba(20,26,46,.04)}
 .fact{padding:14px 18px;border-bottom:1px solid var(--line)}
 .fact:last-child{border-bottom:none}
 .f-label{font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:3px}
@@ -228,7 +245,17 @@ footer{
 .footer-name{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim)}
 .footer-copy{font-family:var(--mono);font-size:.6rem;color:var(--ink-dim)}
 
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
 @media(max-width:720px){
+  .stats-strip{gap:20px 0}
+  .stat{padding:0 20px 0 0;border-left:none}
+  .stat:not(:last-child){border-right:1px solid var(--line)}
   nav{padding:14px 22px}
   .nav-links{display:none}
   .hero{padding:104px 22px 56px}
@@ -272,7 +299,22 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <a href="https://www.linkedin.com/in/kumarvivek0301" class="btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn</a>
   </div>
 
-  <div class="status">
+  <div class="stats-strip reveal">
+    <div class="stat">
+      <div class="stat-num"><span>13+</span> yrs</div>
+      <div class="stat-label">In HR &amp; OD</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span>11</span> roles</div>
+      <div class="stat-label">Across 10 organisations</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span>2</span> live</div>
+      <div class="stat-label">Products shipped</div>
+    </div>
+  </div>
+
+  <div class="status reveal">
     <div class="status-bar">
       <span>~/status</span>
       <span>now</span>
@@ -301,14 +343,14 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <div class="divider"></div>
 
 <section id="journey">
-  <div class="sec-eyebrow">The Journey</div>
-  <h2 class="sec-title">Thirteen years, three phases</h2>
-  <p class="sec-body">
+  <div class="sec-eyebrow reveal">The Journey</div>
+  <h2 class="sec-title reveal">Thirteen years, three phases</h2>
+  <p class="sec-body reveal">
     Started as an HR trainee at PepsiCo in 2013. Every role since added a different piece: how HR actually runs day to day, how it holds up at the leadership table, and, eventually, what it would take to build the tools that function has never had.
   </p>
   <div class="journey-hint">tap a role for the detail</div>
 
-  <div class="phase">
+  <div class="phase reveal">
     <div class="phase-head"><span class="phase-tag">Practice</span><span class="phase-years">2013 – 2016</span></div>
 
     <details class="role">
@@ -327,7 +369,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     </details>
   </div>
 
-  <div class="phase">
+  <div class="phase reveal">
     <div class="phase-head"><span class="phase-tag">Leadership</span><span class="phase-years">2017 – 2025</span></div>
 
     <details class="role">
@@ -361,7 +403,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     </details>
   </div>
 
-  <div class="phase">
+  <div class="phase reveal">
     <div class="phase-head"><span class="phase-tag">Builder</span><span class="phase-years">2025 – Present</span></div>
 
     <details class="role">
@@ -379,29 +421,29 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <div class="divider"></div>
 
 <section id="work">
-  <div class="sec-eyebrow">The Work</div>
-  <h2 class="sec-title">What I'm building now</h2>
-  <p class="sec-body">
+  <div class="sec-eyebrow reveal">The Work</div>
+  <h2 class="sec-title reveal">What I'm building now</h2>
+  <p class="sec-body reveal">
     Every HR function carries weight it has never had a way to measure. <b>Humacity</b> is the philosophy that names and quantifies that weight. Virorah Vantage and Virorah PMS are the products that put it to work.
   </p>
 
-  <div class="work-grid">
-    <a href="https://vantage.virorah.com" class="work-card" target="_blank" rel="noopener noreferrer">
+  <div class="work-grid reveal-group">
+    <a href="https://vantage.virorah.com" class="work-card reveal" target="_blank" rel="noopener noreferrer">
       <div class="work-eyebrow">Live now</div>
       <div class="work-name">Virorah Vantage</div>
       <p class="work-desc">HR intelligence for hard HR moments: case navigation, stakeholder influence, data storytelling, and conversation simulation, built on the Humacity layer.</p>
     </a>
-    <a href="https://pms.virorah.com" class="work-card" target="_blank" rel="noopener noreferrer">
+    <a href="https://pms.virorah.com" class="work-card reveal" target="_blank" rel="noopener noreferrer">
       <div class="work-eyebrow">Live now</div>
       <div class="work-name">Virorah PMS</div>
       <p class="work-desc">Performance management toolkit: OKRs, 9-box, bell curve, calibration, succession, and more, in one practitioner-grade workspace.</p>
     </a>
-    <a href="https://humacity.com" class="work-card" target="_blank" rel="noopener noreferrer">
+    <a href="https://humacity.com" class="work-card reveal" target="_blank" rel="noopener noreferrer">
       <div class="work-eyebrow">The Philosophy</div>
       <div class="work-name">Humacity</div>
       <p class="work-desc">Not a product: the HR philosophy I developed, and the word for the quality every organisation's HR function carries but has never had a name for.</p>
     </a>
-    <a href="https://www.linkedin.com/company/sire-media" class="work-card" target="_blank" rel="noopener noreferrer">
+    <a href="https://www.linkedin.com/company/sire-media" class="work-card reveal" target="_blank" rel="noopener noreferrer">
       <div class="work-eyebrow">Advisory</div>
       <div class="work-name">Sire Media</div>
       <p class="work-desc">HR, operations, finance and strategy advisory for an influencer marketing agency.</p>
@@ -412,10 +454,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <div class="divider"></div>
 
 <section id="about">
-  <div class="sec-eyebrow">About</div>
-  <h2 class="sec-title">Why an HR practitioner starts building software</h2>
+  <div class="sec-eyebrow reveal">About</div>
+  <h2 class="sec-title reveal">Why an HR practitioner starts building software</h2>
   <div class="about-grid">
-    <div class="about-body">
+    <div class="about-body reveal">
       <p>
         I've spent 13+ years watching the same scene repeat, as an employee, advisor, consultant and mentor: HR walks into a leadership meeting with real insight and real data, and the room moves on in minutes because nobody else in that room speaks the language HR brought with it.
       </p>
@@ -427,10 +469,10 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       </p>
     </div>
     <div class="about-side">
-      <div class="about-photo">
+      <div class="about-photo reveal">
         <img src="headshot.png" alt="Kumar Vivek"/>
       </div>
-      <div class="facts">
+      <div class="facts reveal">
         <div class="fact"><div class="f-label">Background</div><div class="f-val"><b>13+ years</b> in HR &amp; organisational design</div></div>
         <div class="fact"><div class="f-label">Education</div><div class="f-val">Symbiosis Law School, Pune</div></div>
         <div class="fact"><div class="f-label">Company</div><div class="f-val"><b>Virorah</b>, founded 2026</div></div>
@@ -473,6 +515,25 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     el.textContent = years + 'y ' + months + 'm';
   }
   tick();
+})();
+</script>
+
+<script>
+(function(){
+  var items = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window) || !items.length){
+    items.forEach(function(el){ el.classList.add('in-view'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(function(el){ io.observe(el); });
 })();
 </script>
 

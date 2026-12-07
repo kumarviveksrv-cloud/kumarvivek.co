@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>404, Kumar Vivek</title>
+<meta name="robots" content="noindex"/>
+<link rel="icon" type="image/png" href="Favicon.png?v=2"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#F4F6FA;
+  --bg2:#FFFFFF;
+  --ink:#141A2E;
+  --ink-mid:#4B5368;
+  --ink-dim:#8991A6;
+  --blue:#2451E8;
+  --blue-lt:#5B7CF2;
+  --line:rgba(20,26,46,.09);
+  --line-hi:rgba(36,81,232,.28);
+  --font:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--font);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(rgba(20,26,46,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(20,26,46,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.wrap{max-width:480px;width:100%}
+.prompt{font-family:var(--mono);font-size:.72rem;color:var(--ink-dim);margin-bottom:22px;display:flex;align-items:center;gap:8px}
+.prompt::before{content:'▸';color:var(--blue)}
+.term{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(20,26,46,.04)}
+.term-bar{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-dim);padding:10px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.term-body{padding:26px 24px}
+h1{font-size:2.2rem;font-weight:700;letter-spacing:-.02em;color:var(--blue);margin-bottom:10px}
+p{font-size:.92rem;color:var(--ink-mid);margin-bottom:22px}
+a.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:8px;
+  background:var(--blue);color:#fff;font-family:var(--mono);font-size:.7rem;
+  letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background .2s;
+}
+a.btn:hover{background:var(--blue-lt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="prompt">kumar@virorah ~ % cd requested-page</div>
+  <div class="term">
+    <div class="term-bar"><span>error</span><span>404</span></div>
+    <div class="term-body">
+      <h1>404</h1>
+      <p>This page does not exist, or moved. The rest of the site still does.</p>
+      <a href="/" class="btn">Back to kumarvivek.co</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

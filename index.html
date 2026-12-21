@@ -100,16 +100,6 @@ body::before{
     radial-gradient(640px 480px at 108% 18%,rgba(0,122,255,.12),transparent 60%),
     radial-gradient(900px 600px at 50% 120%,rgba(0,229,255,.08),transparent 60%);
 }
-body::after{
-  content:'';position:fixed;left:0;right:0;top:-10%;height:2px;z-index:-1;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(0,229,255,.5),transparent);
-  animation:scanline 9s linear infinite;
-  opacity:.5;
-}
-@keyframes scanline{
-  0%{top:-5%}
-  100%{top:105%}
-}
 ::selection{background:rgba(0,229,255,.3);color:#fff}
 ::-webkit-scrollbar{width:10px}
 ::-webkit-scrollbar-track{background:var(--bg)}
@@ -333,7 +323,6 @@ footer{
 .reveal.in-view{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  body::after{animation:none;display:none}
 }
 
 @media(max-width:720px){

@@ -69,7 +69,7 @@
   --panel:rgba(14,20,36,.6);
   --ink:#E8F3FF;
   --ink-mid:#8FA3C4;
-  --ink-dim:#4C5E7D;
+  --ink-dim:#6B7FA3;
   --blue:#00E5FF;
   --blue-lt:#7CF4FF;
   --amber:#FFB020;
@@ -259,7 +259,10 @@ section{max-width:880px;margin:0 auto;padding:76px 48px}
 .work-grid.reveal-group .work-card:nth-child(2){transition-delay:.08s}
 .work-grid.reveal-group .work-card:nth-child(3){transition-delay:.16s}
 .work-grid.reveal-group .work-card:nth-child(4){transition-delay:.24s}
-.work-card.soon{opacity:.55;cursor:default}
+.work-card.soon{opacity:.55;cursor:default;grid-column:1/-1}
+.work-card.context{opacity:.82}
+.work-card.context:hover{border-color:rgba(0,229,255,.32);transform:none;box-shadow:none}
+.work-card.context .work-eyebrow{color:var(--ink-mid)}
 .work-eyebrow{font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
 .work-name{font-size:1.02rem;font-weight:600;color:var(--ink);margin-bottom:8px}
 .work-desc{font-size:.82rem;color:var(--ink-dim);line-height:1.6}
@@ -555,12 +558,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <div class="work-name">Virorah PMS</div>
       <p class="work-desc">Performance management toolkit: OKRs, 9-box, bell curve, calibration, succession, and more, in one practitioner-grade workspace.</p>
     </a>
-    <a href="https://humacity.com" class="work-card reveal" target="_blank" rel="noopener noreferrer">
+    <a href="https://humacity.com" class="work-card context reveal" target="_blank" rel="noopener noreferrer">
       <div class="work-eyebrow">The Philosophy</div>
       <div class="work-name">Humacity</div>
       <p class="work-desc">Not a product: the HR philosophy I developed, and the word for the quality every organisation's HR function carries but has never had a name for.</p>
     </a>
-    <a href="https://www.linkedin.com/company/sire-media" class="work-card reveal" target="_blank" rel="noopener noreferrer">
+    <a href="https://www.linkedin.com/company/sire-media" class="work-card context reveal" target="_blank" rel="noopener noreferrer">
       <div class="work-eyebrow">Advisory</div>
       <div class="work-name">Sire Media</div>
       <p class="work-desc">HR, operations, finance and strategy advisory for an influencer marketing agency.</p>
